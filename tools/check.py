@@ -1,4 +1,4 @@
-"""Sanity-checks the generated SVGs: bounds, overflow, clipping.
+"""Sanity-checks the generated SVGs: bounds, overflow, clipping and margins.
 
 Run `python3 tools/check.py` from the repo root. Estimates text extents with
 the same metrics build.py uses, so a run that passes here should not clip on
@@ -20,6 +20,9 @@ BUILD = os.path.join(HERE, 'build.py')
 
 MA = 0.602
 SANS_RATIO = 0.52  # -apple-system / Segoe UI average advance ratio
+CARD_RIGHT = 894  # build.py RIGHT: inner padding of the 920px cards
+CHIP_RIGHT = 11  # build.py RPAD: right padding of contact chips
+SAFE_V = 6  # minimum vertical breathing room inside any asset
 problems = []
 
 
@@ -35,6 +38,7 @@ def plain(t):
 def check(path):
     src = open(path, encoding='utf-8').read()
     W, H = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', src).groups())
+    right_limit = CARD_RIGHT if W >= 920 else W - CHIP_RIGHT
     name = path.split('/')[-1]
     clipped = '<clipPath' in src
     boxes = []
@@ -60,10 +64,17 @@ def check(path):
         x0 = x - w / 2 if anchor == 'middle' else x - w if anchor == 'end' else x
         if x0 < -0.5:
             problems.append(f'{name}: text "{text[:36]}" starts at {x0:.0f}, outside viewBox')
-        if x0 + w > W + 0.5:
-            problems.append(f'{name}: text "{text[:36]}" ends at {x0 + w:.0f} > {W}, CLIPS')
+        if x0 + w > right_limit + 0.5:
+            problems.append(f'{name}: text "{text[:36]}" ends at {x0 + w:.0f} > {right_limit:.0f}, '
+                            f'crosses the right padding')
         if not 0 < y < H:
             problems.append(f'{name}: text "{text[:36]}" baseline y={y} outside 0..{H:.0f}')
+        if y - size * 0.8 < SAFE_V:
+            problems.append(f'{name}: text "{text[:36]}" top at {y - size * 0.8:.1f} < {SAFE_V}, '
+                            f'too close to the top edge')
+        if y + size * 0.25 > H - SAFE_V:
+            problems.append(f'{name}: text "{text[:36]}" bottom at {y + size * 0.25:.1f} > '
+                            f'{H - SAFE_V:.0f}, too close to the bottom edge')
         boxes.append((y - size * 0.8, y + size * 0.25, x0, x0 + w, text))
 
     for i, (t0, b0, l0, r0, s0) in enumerate(boxes):

@@ -92,7 +92,7 @@ def glyph(kind, x, y, size, color):
 def card(title, sub, body, h):
     head = txt(PAD, 34, f'/ {title}', size=11, fill=BRIGHT, ls=1.9)
     if sub:
-        head += txt(RIGHT, 34, sub, size=9.5, fill=DIM, ls=1.5, anchor='end')
+        head += txt(RIGHT, 34, sub, size=10.5, fill=DIM, ls=1.5, anchor='end')
     return (f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="14" fill="{PANEL}" stroke="{LINE}"/>'
             f'{head}<line x1="{PAD}" y1="48.5" x2="{RIGHT}" y2="48.5" stroke="{LINE}"/>{body}')
 
@@ -138,7 +138,7 @@ def flow(x, y, segs, *, size, fill, font=MONO, ls=0.0, sep=9):
 
 
 # ── 1. hero ───────────────────────────────────────────────────────────────────
-H = 250
+H = 216
 TB, SB, TABW, DOT = 40, 36, 128, 15  # title bar, status bar, tab width, dot pitch
 hero = [
     '<defs>',
@@ -152,7 +152,7 @@ hero = [
     '</defs>',
     '<g clip-path="url(#frame)">',
     f'<rect width="{W}" height="{H}" fill="{INK}"/>',
-    '<ellipse cx="320" cy="120" rx="380" ry="126" fill="url(#glow)"/>',
+    '<ellipse cx="320" cy="105" rx="380" ry="110" fill="url(#glow)"/>',
     f'<rect width="{W}" height="2" fill="url(#edge)"/>',
     # window title bar
     f'<rect y="2" width="{W}" height="{TB - 2}" fill="{BAR}"/>',
@@ -163,38 +163,36 @@ for i in range(3):
 TABX = PAD + 3 * DOT + 6
 hero += [
     f'<rect x="{TABX}" y="8" width="{TABW}" height="24" rx="6" fill="#101820" stroke="{LINE}"/>',
-    txt(TABX + 14, 24, '~/njituew', size=10, fill=SLATE, ls=0.6),
-    txt(RIGHT, 24, 'zsh', size=9.5, fill=DIM, ls=1, anchor='end'),
-    # prompt, name, role, positioning line
-    f'<text x="{PAD}" y="78" font-family="{MONO}" font-size="12" fill="{DIM}">'
-    f'<tspan fill="{TEAL}">$</tspan> ./njituew</text>',
-    txt(PAD, 130, 'Jahor Makśimavič', size=42, fill=BRIGHT, font=SANS, ls=-0.9, weight=700),
-    txt(PAD, 164, 'PYTHON · BACKEND · AI ENGINEERING', size=11.5, fill=TEAL, ls=2.6),
-    txt(PAD, 198, 'Python developer. REST APIs, Telegram bots, parsers, PostgreSQL, Docker.',
+    txt(TABX + 14, 24, '~/njituew', size=10.5, fill=SLATE, ls=0.6),
+    txt(RIGHT, 24, 'zsh', size=10.5, fill=DIM, ls=1, anchor='end'),
+    # name, role, positioning line
+    txt(PAD, 98, 'Jahor Makśimavič', size=42, fill=BRIGHT, font=SANS, ls=-0.9, weight=700),
+    txt(PAD, 134, 'PYTHON · BACKEND · AI ENGINEERING', size=11.5, fill=TEAL, ls=2.6),
+    txt(PAD, 168, 'Python developer — backend, REST API and AI integration.',
         size=15, fill=SLATE, font=SANS),
     # tmux-style status bar
     f'<rect y="{H - SB}" width="{W}" height="{SB}" fill="{BAR}"/>',
     f'<line x1="0" y1="{H - SB}.5" x2="{W}" y2="{H - SB}.5" stroke="{LINE}"/>',
     f'<circle cx="{PAD + 6}" cy="{H - SB / 2}" r="4" fill="{TEAL}"/>',
-    txt(PAD + 18, H - SB / 2 + 3.5, 'OPEN TO WORK · INTERNSHIPS & JUNIOR BACKEND',
-        size=10, fill=SLATE, ls=1.4),
-    txt(RIGHT, H - SB / 2 + 3.5, 'HSE UNIVERSITY · B.S. 2027',
-        size=10, fill=DIM, ls=1.4, anchor='end'),
+    txt(PAD + 18, H - SB / 2 + 3.5, 'OPEN TO WORK · PYTHON / BACKEND',
+        size=10.5, fill=SLATE, ls=1.4),
+    txt(RIGHT, H - SB / 2 + 3.5, 'HSE UNIVERSITY · B.S. INFORMATION SCIENCE, 2027',
+        size=10.5, fill=DIM, ls=1.4, anchor='end'),
     '</g>',
     f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{LINE}"/>',
 ]
 write('hero.svg', svg(W, H, 'Jahor Makśimavič — Python developer',
-                      'Python, backend and AI engineering. Open to internships and junior '
-                      'backend roles. HSE University, B.S. 2027, Minsk, Belarus.',
+                      'Python, backend and AI integration. '
+                      'HSE University, B.S. Information Science, 2027, Minsk, Belarus.',
                       ''.join(hero)))
 
 # ── 2. capabilities ───────────────────────────────────────────────────────────
 CAPS = [
-    ('BACKEND',     'REST API design and development, async Python, auth, clean project structure'),
-    ('AI & AGENTS', 'Telegram bots with LLM agents — RAG, vector search, tool calling, LangChain'),
-    ('DATA',        'Scrapers and parsers, collection pipelines, Pandas and NumPy analysis'),
-    ('DEVOPS',      'Docker deployments, Bash automation, Linux servers'),
-    ('HARDWARE',    'Microcontrollers and single-board computers — Arduino, Raspberry Pi, PLD'),
+    ('BACKEND',     'REST APIs with FastAPI, asyncio, auth, service structure'),
+    ('AI & AGENTS', 'LLM features and agents — RAG, vector search, tool calling, LangChain'),
+    ('DATA',        'Scrapers and parsers, data pipelines, Pandas / NumPy analysis'),
+    ('DEVOPS',      'Deploying services with Docker on Linux, automating routine tasks with Bash'),
+    ('HARDWARE',    'Microcontrollers and single-board computers — Arduino, Raspberry Pi, programmable logic (PLD)'),
 ]
 ROWH, LABW = 40, 132
 body, y = [], 48
@@ -207,21 +205,18 @@ for i, (lab, val) in enumerate(CAPS):
     body.append(txt(PAD + LABW, y - 12, val, size=13.5, fill=SLATE, font=SANS))
 h = y + 16
 write('capabilities.svg', svg(W, h, 'Capabilities',
-                              'Five areas: backend REST APIs; AI agents and RAG; data scraping and '
+                              'Five areas: backend REST APIs; LLM features and agents; data scraping and '
                               'analysis; DevOps and automation; microcontrollers and single-board '
-                              'computers.', card('CAPABILITIES', 'BACKEND · AI · DATA · DEVOPS · HARDWARE',
-                                                ''.join(body), h)))
+                              'computers.', card('CAPABILITIES', None, ''.join(body), h)))
 
 # ── 3. stack ──────────────────────────────────────────────────────────────────
 CH, FS, IPAD, ISLOT, GAP, RPAD = 28, 11.5, 10, 14, 7, 11
 GROUPS = [
-    ('CORE',  TEAL, [('Python 3.12', 'python'), ('FastAPI', 'fastapi'), ('aiogram 3', 'telegram'),
-                     ('SQLAlchemy 2.0', 'sqlalchemy'), ('Pydantic v2', 'pydantic'), ('pytest', 'pytest'),
-                     ('REST API', None)]),
-    ('DATA',  SLATE, [('PostgreSQL 17', 'postgresql'), ('Pandas', 'pandas'), ('NumPy', 'numpy')]),
-    ('INFRA', SLATE, [('Docker', 'docker'), ('Git', 'git'), ('Bash', 'gnubash'), ('Linux', 'linux')]),
-    ('AI',    TEAL, [('LangChain', 'langchain'), ('RAG', None), ('vector search', None),
-                     ('tool calling', None)]),
+    ('CORE',  TEAL, [('Python', 'python'), ('FastAPI', 'fastapi'), ('aiogram 3', 'telegram'),
+                     ('SQLAlchemy 2.0', 'sqlalchemy'), ('Pydantic v2', 'pydantic'), ('pytest', 'pytest')]),
+    ('DATA & INFRA', SLATE, [('PostgreSQL', 'postgresql'), ('Pandas', 'pandas'), ('NumPy', 'numpy'),
+                             ('Docker', 'docker'), ('Git', 'git'), ('Bash', 'gnubash'), ('Linux', 'linux')]),
+    ('AI',    TEAL, [('LangChain', 'langchain')]),
 ]
 
 
@@ -257,7 +252,7 @@ def wrap(items, maxw):
 body, y = [], 48
 for name, color, items in GROUPS:
     y += 22
-    body.append(txt(PAD, y, name, size=9.5, fill=DIM, ls=1.6))
+    body.append(txt(PAD, y, name, size=10.5, fill=DIM, ls=1.6))
     for row in wrap(items, RIGHT - PAD):
         y += 12
         x = PAD
@@ -269,15 +264,15 @@ for name, color, items in GROUPS:
     y -= 8
 h = y + 22
 write('stack.svg', svg(W, h, 'Stack',
-                       'Core: Python 3.12, FastAPI, aiogram 3, SQLAlchemy 2.0, Pydantic v2, pytest, '
-                       'REST API. Data: PostgreSQL 17, Pandas, NumPy. Infra: Docker, Git, Bash, Linux. '
-                       'AI: LangChain, RAG, vector search, tool calling.',
-                       card('STACK', 'WHAT I WORK WITH DAILY', ''.join(body), h)))
+                       'Core: Python, FastAPI, aiogram 3, SQLAlchemy 2.0, Pydantic v2, pytest. '
+                       'Data and infra: PostgreSQL, Pandas, NumPy, Docker, Git, Bash, Linux. '
+                       'AI: LangChain.',
+                       card('STACK', 'CORE TOOLS', ''.join(body), h)))
 
 # ── 4. elsewhere ──────────────────────────────────────────────────────────────
 # The two cities in one row, flags inline, so the pair reads as one fact
 # rather than two competing locations.
-h = 48 + 76 + 20
+h = 48 + 76 + 20 + 34
 inner = [
     flow(PAD + 14, 84, [('flag', 'BY'), ('text', 'Minsk, Belarus'), ('dot', ''),
                         ('flag', 'RU'), ('text', 'Moscow, Russia')],
@@ -285,12 +280,14 @@ inner = [
     flow(PAD + 14, 118, [('dot', ''), ('text', 'HSE University · B.S. Information Science'),
                          ('dot', ''), ('text', '2023 – 2027')],
          size=12.5, fill=SLATE, sep=11)[0],
+    flow(PAD + 14, 152, [('dot', ''), ('text', 'Russian native, English intermediate')],
+         size=12.5, fill=SLATE, sep=11)[0],
 ]
 write('elsewhere.svg', svg(W, h, 'Elsewhere',
                            'Based in Minsk, Belarus, also in Moscow, Russia. HSE University, '
                            'B.S. Information Science, 2023 to 2027. Russian native, English '
                            'intermediate.',
-                           card('ELSEWHERE', 'BASED IN', ''.join(inner), h)))
+                           card('ELSEWHERE', 'BACKGROUND', ''.join(inner), h)))
 
 # ── 5. contact chips (wrapped in markdown <a> so they stay clickable) ──────────
 CH2, ISLOT2 = 36, 16
